@@ -136,30 +136,29 @@ void game_of_life(SDL_Renderer* renderer, SDL_Event event) {
     while(running) {
         
         while(SDL_PollEvent(&event)) {
-            //Stop program
-            if(event.type == SDL_EVENT_KEY_DOWN){
-                    if(event.key.key == SDLK_K){
-                    running = false;
-                    }
-                }
-            //keyboard
-            if(event.type == SDL_EVENT_KEY_DOWN){
-                if(event.key.key == SDLK_RETURN){
+            switch (event.type){
+            case SDL_EVENT_KEY_DOWN :
+                //keyboard
+                switch(event.key.key){
+                    case SDLK_K :
+                        running = false;
+                case SDLK_RETURN:
                   playing = !playing;
-                }
-                if(event.key.key == SDLK_UP) {
+                
+                case SDLK_UP:
                     if(delay > 100) {
                         delay -= 100;
                         printf("%d\n", delay);
-                    }else continue;
-                }
-                if(event.key.key == SDLK_DOWN) {
+                    } else continue;
+                
+                case SDLK_DOWN:
                     if(delay <= 2000) {
                         delay += 100;
                         printf("%d\n", delay);
-                    }else continue;
-                }
-            }
+                    } else continue;
+                
+            }break;
+            
             //Mouse
             if(event.type == SDL_EVENT_MOUSE_BUTTON_DOWN && !playing)
                 {
@@ -185,6 +184,14 @@ void game_of_life(SDL_Renderer* renderer, SDL_Event event) {
                     }
                 }    
         }
+    }
+
+
+
+
+
+
+
         SDL_SetRenderDrawColor(renderer, 0,0,0,255);
         SDL_RenderClear(renderer);
         
