@@ -29,7 +29,6 @@ void windowcolor(SDL_Renderer* renderer) {
     SDL_RenderClear(renderer);
 }
 
-
 //Conways Game Of Life Simulation
 void simulate(SDL_Renderer* renderer)
 {
@@ -110,7 +109,6 @@ void update_game() {
 }
 
 bool check_empty_grid() {
-    int count = 0;
     for(int y = 0; y < rows; y++) {
         for (int x = 0; x < cols;x++) {
             if(cell_state[y * cols + x] == 1) {
@@ -142,47 +140,48 @@ void game_of_life(SDL_Renderer* renderer, SDL_Event event) {
                 switch(event.key.key){
                     case SDLK_K :
                         running = false;
+                        break;
                 case SDLK_RETURN:
                   playing = !playing;
-                
+                break;
                 case SDLK_UP:
                     if(delay > 100) {
                         delay -= 100;
                         printf("%d\n", delay);
                     } else continue;
+                    break;
                 
                 case SDLK_DOWN:
                     if(delay <= 2000) {
                         delay += 100;
                         printf("%d\n", delay);
                     } else continue;
+                    break;
                 
             }break;
             
             //Mouse
-            if(event.type == SDL_EVENT_MOUSE_BUTTON_DOWN && !playing)
+            case SDL_EVENT_MOUSE_BUTTON_DOWN:
+        {
+            if (!playing)
+            {
+                int grid_width = cols * length;
+                int grid_height = rows * length;
+
+                int offset_x = (ScreenWidth - grid_width) / 2;
+                int offset_y = (ScreenHeight - grid_height) / 2;
+
+                int x = (event.button.x - offset_x) / length;
+                int y = (event.button.y - offset_y) / length;
+
+                if (x >= 0 && x < cols && y >= 0 && y < rows)
                 {
-                    int grid_width = cols * length;
-                    int grid_height = rows * length;
-
-                    int offset_x =
-                    (ScreenWidth - grid_width) / 2;
-
-                    int offset_y =
-                    (ScreenHeight - grid_height) / 2;
-
-                    int x =
-                    (event.button.x - offset_x) / length;
-
-                    int y =
-                    (event.button.y - offset_y) / length;
-
-                    if(x >= 0 && x < cols && y >= 0 && y < rows)
-                    {
-                        int index = y * cols + x;
-                        cell_state[index] = !cell_state[index];
-                    }
-                }    
+                    int index = y * cols + x;
+                    cell_state[index] = !cell_state[index];
+                }
+            }
+        }
+            break;
         }
     }
 
